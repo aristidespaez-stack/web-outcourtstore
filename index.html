@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUT COURT STORE | Pádel, Grips, Shorts y Gorras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand-group">
+        <a href="#" class="brand" aria-label="Out Court Store">
+          <img src="logo.jpg" alt="Out Court Store Logo" class="brand__logo" />
+        </a>
+        <div class="brand-meta">
+          <span class="brand__title">OUT COURT</span>
+          <span class="brand__tag">STORE · PÁDEL &amp; COURT</span>
+        </div>
+      </div>
+
+      <nav class="filters" aria-label="Categorías">
+        <button class="filter-btn active" data-category="all">Todo</button>
+        <button class="filter-btn" data-category="paletas">Paletas de Pádel</button>
+        <button class="filter-btn" data-category="grips">Grips</button>
+        <button class="filter-btn" data-category="shorts">Shorts</button>
+        <button class="filter-btn" data-category="gorras">Gorras</button>
+      </nav>
+
+      <button id="open-cart-btn" class="cart-trigger">
+        Solicitud (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="hero">
+      <h1>Equipamiento para dentro y fuera de la cancha</h1>
+      <p>Envía tu solicitud de compra por correo electrónico. Próximamente conectado en tiempo real con nuestro inventario.</p>
+    </section>
+
+    <section id="catalog" class="catalog-grid" aria-live="polite"></section>
+  </main>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2>Tu solicitud</h2>
+      <button id="close-cart-btn" class="icon-btn" aria-label="Cerrar">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-drawer__items"></div>
+    <div class="cart-drawer__footer">
+      <div class="cart-total">
+        <span>Total estimado:</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <form id="order-form" class="order-form">
+        <input type="text" name="customerName" placeholder="Nombre y apellido" required />
+        <input type="email" name="customerEmail" placeholder="Tu correo electrónico" required />
+        <input type="tel" name="customerPhone" placeholder="Teléfono / WhatsApp" required />
+        <textarea name="notes" rows="2" placeholder="Notas de entrega o talla (opcional)"></textarea>
+        <button type="submit" class="btn-primary">Enviar solicitud por correo</button>
+      </form>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
