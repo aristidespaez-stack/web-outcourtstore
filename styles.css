@@ -40,7 +40,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  min-height: 76px;
+  min-height: 82px;
   display: flex;
   align-items: center;
   background: rgba(12, 13, 16, 0.96);
@@ -67,7 +67,7 @@ body {
 }
 
 .brand-lockup__img {
-  width: 168px;
+  width: 194px;
   max-width: 100%;
   height: auto;
   aspect-ratio: 861 / 276;
@@ -565,7 +565,7 @@ body {
   }
 
   .brand-lockup__img {
-    width: 150px;
+    width: 173px;
   }
 
   .cart-trigger {
@@ -622,7 +622,7 @@ body {
   }
 
   .brand-lockup__img {
-    width: 130px;
+    width: 150px;
   }
 
   .cart-trigger {
