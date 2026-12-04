@@ -3,31 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Out Court Store: paletas de pádel, grips, shorts y gorras deportivas. Arma tu solicitud de pedido online."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d10'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' fill='%23b8ff2c'%3EOC%3C/text%3E%3C/svg%3E"
+  />
   <title>OUT COURT STORE | Pádel, Grips, Shorts y Gorras</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar__inner">
-      <div class="brand-group">
-        <a href="#" class="brand" aria-label="Out Court Store">
-          <img src="logo.jpg" alt="Out Court Store Logo" class="brand__logo" />
-        </a>
-        <div class="brand-meta">
-          <span class="brand__title">OUT COURT</span>
-          <span class="brand__tag">STORE · PÁDEL &amp; COURT</span>
-        </div>
-      </div>
+      <a href="#" class="brand-lockup" aria-label="Out Court Store - Inicio">
+        <img
+          src="logo.jpg"
+          alt="Out Court Store"
+          class="brand-lockup__img"
+          width="861"
+          height="276"
+          decoding="async"
+        />
+      </a>
 
       <nav class="filters" aria-label="Categorías">
-        <button class="filter-btn active" data-category="all">Todo</button>
-        <button class="filter-btn" data-category="paletas">Paletas de Pádel</button>
-        <button class="filter-btn" data-category="grips">Grips</button>
-        <button class="filter-btn" data-category="shorts">Shorts</button>
-        <button class="filter-btn" data-category="gorras">Gorras</button>
+        <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">Todo</button>
+        <button type="button" class="filter-btn" data-category="paletas" aria-pressed="false">Paletas de Pádel</button>
+        <button type="button" class="filter-btn" data-category="grips" aria-pressed="false">Grips</button>
+        <button type="button" class="filter-btn" data-category="shorts" aria-pressed="false">Shorts</button>
+        <button type="button" class="filter-btn" data-category="gorras" aria-pressed="false">Gorras</button>
       </nav>
 
-      <button id="open-cart-btn" class="cart-trigger">
+      <button
+        type="button"
+        id="open-cart-btn"
+        class="cart-trigger"
+        aria-controls="cart-drawer"
+        aria-expanded="false"
+      >
         Solicitud (<span id="cart-count">0</span>)
       </button>
     </div>
@@ -42,23 +58,35 @@
     <section id="catalog" class="catalog-grid" aria-live="polite"></section>
   </main>
 
-  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true" aria-label="Tu solicitud de pedido">
     <div class="cart-drawer__header">
       <h2>Tu solicitud</h2>
-      <button id="close-cart-btn" class="icon-btn" aria-label="Cerrar">&times;</button>
+      <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Cerrar solicitud">&times;</button>
     </div>
     <div id="cart-items" class="cart-drawer__items"></div>
     <div class="cart-drawer__footer">
-      <div class="cart-total">
-        <span>Total estimado:</span>
-        <strong id="cart-total">$0.00</strong>
+      <div class="cart-summary">
+        <div class="cart-summary__row">
+          <span>Productos:</span>
+          <strong id="cart-items-count">0 uds.</strong>
+        </div>
+        <div class="cart-summary__row">
+          <span>Subtotal:</span>
+          <strong id="cart-subtotal">$0.00</strong>
+        </div>
+        <div class="cart-total">
+          <span>Total estimado:</span>
+          <strong id="cart-total">$0.00</strong>
+        </div>
       </div>
-      <form id="order-form" class="order-form">
-        <input type="text" name="customerName" placeholder="Nombre y apellido" required />
-        <input type="email" name="customerEmail" placeholder="Tu correo electrónico" required />
-        <input type="tel" name="customerPhone" placeholder="Teléfono / WhatsApp" required />
+
+      <form id="order-form" class="order-form" novalidate>
+        <input type="text" name="customerName" placeholder="Nombre y apellido" autocomplete="name" required />
+        <input type="email" name="customerEmail" placeholder="Tu correo electrónico" autocomplete="email" required />
+        <input type="tel" name="customerPhone" placeholder="Teléfono / WhatsApp" autocomplete="tel" required />
         <textarea name="notes" rows="2" placeholder="Notas de entrega o talla (opcional)"></textarea>
-        <button type="submit" class="btn-primary">Enviar solicitud por correo</button>
+        <p id="order-status" class="order-status" role="status" aria-live="polite"></p>
+        <button type="submit" id="submit-order-btn" class="btn-primary">Enviar solicitud por correo</button>
       </form>
     </div>
   </aside>
